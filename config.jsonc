@@ -1,0 +1,179 @@
+{
+    "layer": "top",
+    "modules-left": ["network","group/hardware"],
+    "modules-center": ["group/productivity"],
+    "modules-right": ["privacy","pulseaudio", "tray", "custom/notification"],
+    "idle_inhibitor": {
+        "format": "󰣇"
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 5
+    },
+    "clock": {
+        "format": "{:%I:%M%p}", 
+        "format-alt": "{:%a, %d. %b %I:%M%p} ",
+        "tooltip": false
+    },
+    "group/productivity": {
+        "orientation": "horizontal",
+        "modules": [
+            "idle_inhibitor",
+            "clock",
+            "hyprland/workspaces"
+        ]
+    },
+    "group/hardware": {
+		"orientation": "horizontal",
+		"modules": [
+            "custom/gpu",
+			"temperature",
+			"cpu",
+			"memory"
+		]
+	},
+    "custom/gpu": {
+        "exec":"~/.config/waybar/scripts/get_gpu_temp.sh 90",
+        "restart-interval": 15,
+        "format": "{icon}{text}°C",
+        "format-icons": ["", "", ""],
+        "return-type": "json"
+    },
+    "temperature": {
+        "interval": 15,
+        "warning-threshold": 80,
+        "critical-threshold":95,
+        "format": "{icon}{temperatureC}°C",
+        "format-icons": ["", "", ""],
+        "tooltip-format": "CPU {temperatureF}°F",
+        "thermal-zone": 2
+    },
+    "hyprland/workspaces": {
+        "show-special": true,
+        "format": "{icon}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "discord": "",
+            "special": "",
+            "active": "",
+            "default": ""
+        },
+        "persistent-workspaces": {
+            "DP-1": 5,
+            "DP-2": 1
+        }
+    },
+    "hyprland/window": {
+        "tooltip": false,
+        "icon": true
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-bluetooth": "{volume}% {icon}",
+        "format-muted": " Mute",
+        "format-icons": {
+            "default": ["","", ""]
+        },
+        "scroll-step": 1,
+        "on-click": "pavucontrol",
+        "max-volume": 150,
+        "ignored-sinks": ["Easy Effects Sink"]
+
+    },
+    "network": {
+        "interface": "enp7s0",
+        "interval": 2,
+        "format": "{ifname}",
+        "format-alt": "{bandwidthUpBytes} {bandwidthDownBytes}",
+        "format-wifi": " {essid} ({signalStrength}%)",
+        "format-ethernet": "󰈀 {ipaddr}/{cidr}",
+        "format-disconnected": "󰖪 Disconnected", //An empty format will hide the module.
+        "tooltip-format": "{ifname}",
+        "tooltip-format-wifi": " {essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": " {ifname}", 
+        "tooltip-format-disconnected": "󰖪 Disconnected",
+        "max-length": 50
+    },
+    "privacy": {
+        "icon-spacing": 4,
+        "icon-size": 18,
+        "transition-duration": 250,
+        "modules": [
+            {
+                "type": "screenshare",
+                "tooltip": true,
+                "tooltip-icon-size": 24
+            },
+            {
+                "type": "audio-in",
+                "tooltip": true,
+                "tooltip-icon-size": 24
+            }
+        ],
+        "ignore-monitor": true,
+        "ignore": [
+            {
+                "type": "screenshare",
+                "name": "obs"
+            }
+        ]
+    },
+    "custom/notification": {
+        "tooltip": true,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󱅫",
+            "none": "󰂜",
+            "dnd-notification": "󰂠",
+            "dnd-none": "󰪓",
+            "inhibited-notification": "󰂛",
+            "inhibited-none": "󰪑",
+            "dnd-inhibited-notification": "󰂛",
+            "dnd-inhibited-none": "󰪑"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "on-click-middle": "swaync-client -C -sw",
+        "escape": true
+    },
+    // I cant get this to look/behave how I want
+    "group/power":{
+        "orientation": "inherit",
+        "drawer": {},
+        "modules": [
+            "custom/power-off",
+            "custom/restart",
+            "custom/logout"
+        ]
+    },
+    "custom/power-off": {
+        "format": "{icon}",
+        "format-icons": [""],
+        "on-click": "hyprshutdown -t 'Shutting down...' --post-cmd 'shutdown -P 0'"
+    },
+    "custom/restart": {
+        "format": "{icon}",
+        "format-icons": [""],
+        "on-click": "hyprshutdown -t 'Restarting...' --post-cmd 'shutdown -r 0'"
+    },
+    "custom/logout": {
+        "format": "{icon}",
+        "format-icons": [""],
+        "on-click": "hyprshutdown -t 'Logging Out...'"
+    },
+    "cpu": {
+        "interval": 15,
+        "format": "{usage}%"
+    },
+    "memory": {
+        "interval": 15,
+        "format": "{}%" 
+    }
+}
